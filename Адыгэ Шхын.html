@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адыгэ Шхын - Кабардинская кухня</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 80px 0 50px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4A2C18;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #4A2C18;
+            padding: 15px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #F5C36A;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #D9822B;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #F3E5D0;
+            color: #4A2C18;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            margin: 3px;
+            font-weight: bold;
+        }
+
+        #screen1 {
+            background-color: #2E1A0E;
+            background-image: linear-gradient(rgba(30, 18, 10, 0.72), rgba(30, 18, 10, 0.72)),
+                              url('https://commons.wikimedia.org/wiki/Special:FilePath/Good_Food_Display_-_NCI_Visuals_Online.jpg?width=1400');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        #screen1 h1 {
+            font-size: 44px;
+            color: #F5C36A;
+            margin: 15px 0;
+        }
+
+        #screen1 p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        #screen2 {
+            background: #FAF6F0;
+            text-align: center;
+        }
+
+        .about-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #E6D8C3;
+        }
+
+        .about-photo {
+            width: 100%;
+            max-width: 650px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stats h3 {
+            color: #D9822B;
+            font-size: 26px;
+        }
+
+        #screen3 {
+            background: white;
+        }
+
+        #screen4 {
+            background: #FAF6F0;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #FAF6F0;
+            border: 1px solid #E6D8C3;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 31%;
+            min-width: 280px;
+        }
+
+        #screen4 .card {
+            background: white;
+        }
+
+        .card-hit {
+            border: 3px solid #D9822B;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            margin: 10px 0;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #D9822B;
+            margin: 15px 0;
+        }
+
+        #screen5 {
+            background: #2E1A0E;
+            color: white;
+            text-align: center;
+        }
+
+        #screen5 h2 {
+            color: #F5C36A;
+        }
+
+        .review {
+            background: #4A2C18;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        form {
+            background: white;
+            color: #333333;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #CCCCCC;
+            border-radius: 8px;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: #BBA896;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="#screen1" class="logo">АДЫГЭ ШХЫН</a>
+            <div class="menu">
+                <a href="#screen2">О кухне</a>
+                <a href="#screen3">Блюда</a>
+                <a href="#screen4">Сеты</a>
+                <a href="#screen5">Заказать</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="screen1">
+        <div class="container">
+            <div>
+                <span class="tag">Натуральные продукты</span>
+                <span class="tag">Рецепты предков</span>
+                <span class="tag">Гостеприимство</span>
+            </div>
+            <h1>Настоящая кабардинская кухня</h1>
+            <p>Готовим сытные национальные блюда по домашним рецептам: нежный джедлибже, румяные лакумы и горячую пастэ.</p>
+            <a href="#screen3" class="btn">Посмотреть меню</a>
+        </div>
+    </section>
+
+    <section id="screen2">
+        <div class="container">
+            <h2>Традиции кабардинского стола</h2>
+            <div class="about-box">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shashlik.jpg?width=900" alt="Кавказское застолье" class="about-photo">
+                <p>В Кабардино-Балкарии угощение гостя - главный закон. Наша кухня славится простыми и сытными блюдами из фермерского мяса, домашней сметаны, кукурузной муки и адыгейского сыра.</p>
+                
+                <div class="stats">
+                    <div>
+                        <h3>100%</h3>
+                        <p>Фермерские продукты</p>
+                    </div>
+                    <div>
+                        <h3>40 мин</h3>
+                        <p>Доставка по Нальчику</p>
+                    </div>
+                    <div>
+                        <h3>5.0 ★</h3>
+                        <p>Оценка наших гостей</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen3">
+        <div class="container">
+            <h2>Главные блюда</h2>
+            <div class="cards">
+                
+                <div class="card">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chicken_Paprikash_(Csirke_Paprik%C3%A1s).jpg?width=600" alt="Джедлибже">
+                    <div class="card-body">
+                        <span class="tag">Хит продаж</span>
+                        <h3>Джедлибже</h3>
+                        <p>Кусочки домашней курицы, тушенные в нежном сметанном соусе с паприкой и чесноком.</p>
+                        <div class="price">550 ₽</div>
+                        <a href="#screen5" class="btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Polenta.jpg?width=600" alt="Пастэ">
+                    <div class="card-body">
+                        <span class="tag">Традиция</span>
+                        <h3>Пастэ</h3>
+                        <p>Густая крутая каша из кукурузной крупы. Подается вместо хлеба к мясу и соусу.</p>
+                        <div class="price">180 ₽</div>
+                        <a href="#screen5" class="btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Baursaki_Cropped.jpg?width=600" alt="Лакумы">
+                    <div class="card-body">
+                        <span class="tag">С пылу с жару</span>
+                        <h3>Лакумы</h3>
+                        <p>Пышные золотистые пышки из сдобного теста. Отлично сочетаются с сыром и чаем.</p>
+                        <div class="price">220 ₽</div>
+                        <a href="#screen5" class="btn">Заказать</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="screen4">
+        <div class="container">
+            <h2>Выгодные сеты</h2>
+            <div class="cards">
+                
+                <div class="card">
+                    <div class="card-body">
+                        <span class="tag">На 2 персоны</span>
+                        <h3>Ужин на двоих</h3>
+                        <p>- Джедлибже (2 порции)<br>- Пастэ (2 порции)<br>- Жареный адыгейский сыр</p>
+                        <div class="price">1 390 ₽</div>
+                        <a href="#screen5" class="btn">Выбрать сет</a>
+                    </div>
+                </div>
+
+                <div class="card card-hit">
+                    <div class="card-body">
+                        <span class="tag">Выбор гостей</span>
+                        <h3>Большое застолье</h3>
+                        <p>- Большое блюдо джедлибже<br>- Копченый лягур с соусом<br>- Пастэ и лакумы (8 шт)</p>
+                        <div class="price">2 990 ₽</div>
+                        <a href="#screen5" class="btn">Выбрать сет</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <span class="tag">К чаю</span>
+                        <h3>Сладкий Кавказ</h3>
+                        <p>- Адыгская халва<br>- Лакумы с горным медом<br>- Травяной чай с чабрецом</p>
+                        <div class="price">890 ₽</div>
+                        <a href="#screen5" class="btn">Выбрать сет</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="screen5">
+        <div class="container">
+            <h2>Оформить заказ</h2>
+
+            <div class="review">
+                <p>«Очень вкусный джедлибже и свежие горячие лакумы! Привезли быстро, всё как дома у бабушки.»</p>
+                <strong>- Аслан, г. Нальчик ★★★★★</strong>
+            </div>
+
+            <form action="#screen1">
+                <h3 style="margin-bottom: 15px;">Заявка на доставку</h3>
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Ваш телефон" required>
+                <select>
+                    <option>Джедлибже - 550 ₽</option>
+                    <option>Пастэ - 180 ₽</option>
+                    <option>Лакумы - 220 ₽</option>
+                    <option>Сет «Ужин на двоих» - 1 390 ₽</option>
+                    <option>Сет «Большое застолье» - 2 990 ₽</option>
+                    <option>Сет «Сладкий Кавказ» - 890 ₽</option>
+                </select>
+                <button type="submit" class="btn" style="width: 100%;">Заказать сейчас</button>
+            </form>
+
+            <footer>
+                <p>г. Нальчик, пр. Ленина, 32 | Ежедневно с 10:00 до 22:00</p>
+                <p>© 2026 Учебный проект «Адыгэ Шхын»</p>
+            </footer>
+        </div>
+    </section>
+
+</body>
+</html>
